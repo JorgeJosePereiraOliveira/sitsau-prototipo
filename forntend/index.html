@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITSAU - Protótipo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f5f8;
+        }
+        .screen {
+            display: none;
+        }
+        .custom-border {
+        border: 4px solid #28a745; /* Verde */
+        }
+        .active-screen {
+            display: block;
+        }
+        .card {
+            background-color: rgb(182, 214, 214);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .logo {
+            width: 80px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 sm:p-8 md:p-10">
+            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 sm:p-8 md:p-10 custom-border">
+            <!-- Tela de Login -->
+            <div id="login-screen" class="screen active-screen">
+                <header class="flex items-center mb-8">
+                    <img src="https://placehold.co/80x30/28a745/ffffff?text=SITSAU" alt="Logotipo SITSAU" class="logo">
+                </header>
+                <div class="text-center">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Bem-vindo à SITSAU</h1>
+                    <p class="text-gray-500 mb-6">Entre com seu CPF para continuar</p>
+                </div>
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="cpf" class="block text-sm font-medium text-gray-700">CPF</label>
+                        <input type="text" id="cpf" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:border-blue-500 focus:ring-blue-500" placeholder="Ex: 123.456.789-00">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Senha</label>
+                        <input type="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:border-blue-500 focus:ring-blue-500" placeholder="Insira sua senha">
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        Entrar
+                    </button>
+                    <a href="#" class="block text-center text-sm text-blue-600 hover:underline mt-2">Esqueceu a senha?</a>
+                    <a href="#" class="block text-center text-sm text-blue-600 hover:underline mt-2">É seu primeiro cesso?</a>
+                </form>
+            </div>
+
+  <!-- Cadastro Screen -->
+  <div id="cadastro-screen" class="screen max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
+    <h2 class="text-xl font-bold text-center mb-4">Cadastro de Novo Usuário</h2>
+    <form id="cadastro-form" class="space-y-4">
+      <input type="text" id="nome" placeholder="Nome completo" class="input" required />
+      <input type="text" id="cpf" placeholder="CPF" class="input" required />
+      <input type="password" id="senha" placeholder="Senha" class="input" required />
+      <select id="cargo" class="input" required>
+        <option value="">Cargo ou Função no SUS</option>
+        <option>Gestão e-SUS APS</option>
+        <option>Prontuário Eletrônico e-SUS APS</option>
+        <option>e-SUS Território</option>
+        <option>e-SUS Vacinação</option>
+        <option>e-SUS Atividade Coletiva</option>
+        <option>e-SUS AD</option>
+      </select>
+      <label class="block text-sm font-medium text-gray-700">Funcionalidades permitidas:</label>
+      <div class="grid grid-cols-2 gap-2">
+        <label><input type="checkbox" value="Gestão e-SUS APS" /> Gestão</label>
+        <label><input type="checkbox" value="Prontuário Eletrônico e-SUS APS" /> Prontuário</label>
+        <label><input type="checkbox" value="e-SUS Território" /> Território</label>
+        <label><input type="checkbox" value="e-SUS Vacinação" /> Vacinação</label>
+        <label><input type="checkbox" value="e-SUS Atividade Coletiva" /> Atividade Coletiva</label>
+        <label><input type="checkbox" value="e-SUS AD" /> Atendimento Domiciliar</label>
+      </div>
+      <button type="submit" class="btn">Cadastrar</button>
+    </form>
+  </div>
+
+  <!-- Funcionalidade Screens -->
+  <div id="gestao-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">Gestão e-SUS APS</h2>
+    <p class="descricao">Painel de análise e decisão estratégica com base nos dados da APS.</p>
+    <div class="progresso"></div>
+    <button onclick="navegarParaProxima()" class="seta">↓ Próxima funcionalidade</button>
+  </div>
+
+  <div id="prontuario-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">Prontuário Eletrônico e-SUS APS</h2>
+    <p class="descricao">Registro clínico orientado por problemas com CIAP-2 e SOAP.</p>
+    <div class="progresso"></div>
+    <button onclick="navegarParaProxima()" class="seta">↓ Próxima funcionalidade</button>
+  </div>
+
+  <div id="territorio-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">e-SUS Território</h2>
+    <p class="descricao">Mapeamento e acompanhamento territorial das famílias.</p>
+    <div class="progresso"></div>
+    <button onclick="navegarParaProxima()" class="seta">↓ Próxima funcionalidade</button>
+  </div>
+
+  <div id="vacinacao-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">e-SUS Vacinação</h2>
+    <p class="descricao">Registro e controle de vacinas aplicadas.</p>
+    <div class="progresso"></div>
+    <button onclick="navegarParaProxima()" class="seta">↓ Próxima funcionalidade</button>
+  </div>
+
+  <div id="atividade-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">e-SUS Atividade Coletiva</h2>
+    <p class="descricao">Registro de ações coletivas como grupos educativos.</p>
+    <div class="progresso"></div>
+    <button onclick="navegarParaProxima()" class="seta">↓ Próxima funcionalidade</button>
+  </div>
+
+  <div id="ad-screen" class="screen funcionalidade-screen">
+    <h2 class="titulo">e-SUS Atendimento Domiciliar</h2>
+    <p class="descricao">Registro de visitas e cuidados realizados em domicílio.</p>
+    <div class="progresso"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
